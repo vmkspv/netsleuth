@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: netsleuth\n"
 "Report-Msgid-Bugs-To: https://github.com/vmkspv/netsleuth/issues\n"
 "POT-Creation-Date: 2026-11-05 13:00+0300\n"
-"PO-Revision-Date: 2026-09-29 20:05+0000\n"
+"PO-Revision-Date: 2026-12-11 10:35+0000\n"
 "Last-Translator: Jamal Kamaladdinoglu <jamalkamaladdin@gmail.com>\n"
 "Language-Team: Azerbaijani\n"
 "Language: az\n"
@@ -54,7 +54,7 @@ msgstr "Nəticələrin siyahısı"
 
 #: data/io.github.vmkspv.netsleuth.metainfo.xml.in:22
 msgid "Subnet planner"
-msgstr ""
+msgstr "Altşəbəkə planlayıcısı"
 
 #: data/io.github.vmkspv.netsleuth.metainfo.xml.in:26
 msgid "Split view layout"
@@ -122,15 +122,15 @@ msgstr "Yanlış IP ünvanı və ya maska"
 
 #: src/calculator.py:64
 msgid "Invalid number of hosts"
-msgstr ""
+msgstr "Yanlış qovşaq sayı"
 
 #: src/calculator.py:71
 msgid "Subnets do not fit in the network"
-msgstr ""
+msgstr "Altşəbəkələr şəbəkəyə sığmır"
 
 #: src/calculator.py:79 src/window.py:476 src/window.py:553
 msgid "Required Hosts"
-msgstr ""
+msgstr "Tələb olunan qovşaqlar"
 
 #: src/calculator.py:106 src/window.py:482
 msgid "Private (Class A)"
@@ -174,7 +174,7 @@ msgstr "altşəbəkə maskası (standart: 24)"
 
 #: src/cmdline.py:55
 msgid "subnet to plan, can be repeated"
-msgstr ""
+msgstr "planlaşdırılacaq altşəbəkə, təkrarlana bilər"
 
 #: src/cmdline.py:60
 msgid "show binary values"
@@ -216,7 +216,7 @@ msgstr ""
 #: src/cmdline.py:150 src/window.py:300 src/window.py:546 src/window.py:582
 #, python-brace-format
 msgid "Subnet {number}"
-msgstr ""
+msgstr "Altşəbəkə {number}"
 
 #: src/cmdline.py:172
 msgid "options"
@@ -277,11 +277,11 @@ msgstr "IP ünvanlarını onaltılıq say sistemində göstər"
 
 #: src/window.blp:106 src/window.blp:260
 msgid "Subnet Planner"
-msgstr ""
+msgstr "Altşəbəkə planlayıcısı"
 
 #: src/window.blp:107
 msgid "Divide a network by host count"
-msgstr ""
+msgstr "Şəbəkəni qovşaq sayına görə böl"
 
 #: src/window.blp:125 src/window.blp:328
 msgid "Calculate"
@@ -313,11 +313,11 @@ msgstr "Hesablama nəticələriniz burada görünəcək"
 
 #: src/window.blp:309
 msgid "Subnets"
-msgstr ""
+msgstr "Altşəbəkələr"
 
 #: src/window.blp:315
 msgid "Add Subnet"
-msgstr ""
+msgstr "Altşəbəkə əlavə et"
 
 #: src/window.py:87
 msgid ""
@@ -396,7 +396,7 @@ msgstr "Tarixçə təmizləndi"
 
 #: src/window.py:360
 msgid "Undo"
-msgstr ""
+msgstr "Geri al"
 
 #: src/window.py:442
 msgid "Export results"
@@ -413,4 +413,4 @@ msgstr "Aç"
 
 #: src/window.py:559
 msgid "Remove"
-msgstr ""
+msgstr "Sil"
