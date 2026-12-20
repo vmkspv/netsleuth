@@ -15,7 +15,7 @@ print_step "Updating POTFILES..."
 {
     echo "data/io.github.vmkspv.netsleuth.desktop.in"
     echo "data/io.github.vmkspv.netsleuth.metainfo.xml.in"
-    find src -type f -name "*.py" -print0 | xargs -0 grep -l -E "(_\(['\"]|N_\(['\"]|C_\(['\"])"
+    find src -type f -name "*.rs" -print0 | xargs -0 grep -l 'gettext('
     find src -type f -name "*.blp"
 } | sort > po/POTFILES
 print_success "POTFILES updated successfully."
@@ -29,6 +29,7 @@ xgettext --files-from=po/POTFILES \
          --msgid-bugs-address="https://github.com/vmkspv/netsleuth/issues" \
          --add-comments=Translators \
          --keyword=_ \
+         --keyword=gettext \
          --keyword=C_:1c,2 \
          --keyword=N_ \
          --keyword=Q_ \

@@ -1,7 +1,7 @@
 project('netsleuth',
   version: '1.1.5',
   meson_version: '>= 1.2.0',
-  default_options: ['warning_level=2', 'werror=false']
+  default_options: ['buildtype=release']
 )
 
 i18n = import('i18n')

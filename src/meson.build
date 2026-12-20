@@ -1,47 +1,53 @@
-pkgdatadir = get_option('prefix') / get_option('datadir') / meson.project_name()
-moduledir = pkgdatadir / 'netsleuth'
 gnome = import('gnome')
 
-blueprint = custom_target('blueprint',
-  input: 'window.blp',
-  output: 'window.ui',
-  command: [
-    find_program('blueprint-compiler', required: true),
-    'compile', '--output', '@OUTPUT@', '@INPUT@'
-  ]
-)
-
-gnome.compile_resources('netsleuth',
+resources = gnome.compile_resources('netsleuth',
   'netsleuth.gresource.xml',
   gresource_bundle: true,
-  install: true,
-  install_dir: pkgdatadir,
-  dependencies: [blueprint, appstream_file]
+  dependencies: [appstream_file]
 )
 
-python = import('python')
+cargo = [find_program('sh'), files('../build-aux/cargo.sh')]
+manifest = ['--manifest-path', meson.project_source_root() / 'Cargo.toml']
 
-conf = configuration_data()
-conf.set('PYTHON', python.find_installation('python3').full_path())
-conf.set('VERSION', meson.project_version())
-conf.set('localedir', get_option('prefix') / get_option('localedir'))
-conf.set('pkgdatadir', pkgdatadir)
+if get_option('buildtype') == 'debug'
+  profile_args = []
+  profile_dir = 'debug'
+else
+  profile_args = ['--release']
+  profile_dir = 'release'
+endif
 
-configure_file(
-  input: 'netsleuth.in',
+cargo_env = environment()
+cargo_env.set('VERSION', meson.project_version())
+cargo_env.set('LOCALEDIR', get_option('prefix') / get_option('localedir'))
+cargo_env.set('GRESOURCE', resources.full_path())
+cargo_env.set('BUILD_ROOT', meson.project_build_root())
+cargo_env.set('PROFILE_DIR', profile_dir)
+
+custom_target('netsleuth',
   output: 'netsleuth',
-  configuration: conf,
+  command: [cargo, '@OUTPUT@', 'build', '--locked', manifest, profile_args],
+  env: cargo_env,
+  depends: resources,
+  build_by_default: true,
+  build_always_stale: true,
+  console: true,
   install: true,
-  install_dir: get_option('bindir'),
-  install_mode: 'r-xr-xr-x'
+  install_dir: get_option('bindir')
 )
 
-netsleuth_sources = [
-  '__init__.py',
-  'calculator.py',
-  'cmdline.py',
-  'main.py',
-  'window.py'
-]
+cargo_tests = {
+  'Check formatting': ['fmt', manifest, '--check'],
+  'Run clippy': ['clippy', '--locked', manifest, '--all-targets', '--', '-D', 'warnings'],
+  'Run cargo tests': ['test', '--locked', manifest],
+}
 
-install_data(netsleuth_sources, install_dir: moduledir)
+foreach name, args : cargo_tests
+  test(name, cargo[0],
+    args: [cargo[1], '', args],
+    env: cargo_env,
+    depends: resources,
+    timeout: 900,
+    is_parallel: false
+  )
+endforeach

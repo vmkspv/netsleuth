@@ -2,3 +2,4 @@
 .flatpak-builder
 .vscode
 _build
+/target

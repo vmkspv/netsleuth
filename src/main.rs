@@ -1,0 +1,41 @@
+// main.rs
+//
+// Copyright 2026 Vladimir Kosolapov
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+mod application;
+
+use adw::prelude::*;
+use gettextrs::{LocaleCategory, bind_textdomain_codeset, bindtextdomain, setlocale, textdomain};
+use gtk::{gio, glib};
+
+use application::NetsleuthApplication;
+
+fn main() -> glib::ExitCode {
+    // SAFETY: setlocale is not thread-safe, and no other thread exists yet.
+    unsafe { setlocale(LocaleCategory::LcAll, "") };
+    bindtextdomain("netsleuth", env!("LOCALEDIR")).expect("invalid locale directory");
+    bind_textdomain_codeset("netsleuth", "UTF-8").expect("invalid codeset");
+    textdomain("netsleuth").expect("invalid text domain");
+
+    let resource =
+        gio::Resource::from_data(&glib::Bytes::from_static(include_bytes!(env!("GRESOURCE"))))
+            .expect("invalid embedded resources");
+    gio::resources_register(&resource);
+
+    NetsleuthApplication::new().run()
+}

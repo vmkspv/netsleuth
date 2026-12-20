@@ -3,6 +3,9 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
     "command" : "netsleuth",
     "finish-args" : [
         "--share=ipc",
@@ -14,6 +17,16 @@
         {
             "name" : "netsleuth",
             "buildsystem" : "meson",
+            "build-options" : {
+                "append-path" : "/usr/lib/sdk/rust-stable/bin",
+                "build-args" : [
+                    "--share=network"
+                ],
+                "env" : {
+                    "CARGO_HOME" : "/run/ccache/cargo-home",
+                    "CARGO_TARGET_DIR" : "/run/ccache/cargo-target"
+                }
+            },
             "sources" : [
                 {
                     "type" : "dir",

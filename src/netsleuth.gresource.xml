@@ -2,7 +2,6 @@
 <gresources>
   <gresource prefix="/io/github/vmkspv/netsleuth">
     <file compressed="true" preprocess="xml-stripblanks" alias="metainfo.xml">io.github.vmkspv.netsleuth.metainfo.xml</file>
-    <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
     <file compressed="true">style.css</file>
   </gresource>
   <gresource prefix="/io/github/vmkspv/netsleuth/icons">
