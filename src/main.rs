@@ -18,6 +18,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 mod application;
+#[expect(
+    dead_code,
+    reason = "nothing calls the calculator until the CLI is ported"
+)]
+mod subnet;
 
 use adw::prelude::*;
 use gettextrs::{LocaleCategory, bind_textdomain_codeset, bindtextdomain, setlocale, textdomain};

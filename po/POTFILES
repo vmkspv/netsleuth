@@ -1,7 +1,7 @@
 data/io.github.vmkspv.netsleuth.desktop.in
 data/io.github.vmkspv.netsleuth.metainfo.xml.in
 src/application.rs
-src/calculator.py
 src/cmdline.py
+src/subnet.rs
 src/window.blp
 src/window.py
