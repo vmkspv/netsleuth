@@ -18,11 +18,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 mod application;
-#[expect(
-    dead_code,
-    reason = "nothing calls the calculator until the CLI is ported"
-)]
+mod cli;
 mod subnet;
+
+use std::process::ExitCode;
 
 use adw::prelude::*;
 use gettextrs::{LocaleCategory, bind_textdomain_codeset, bindtextdomain, setlocale, textdomain};
@@ -30,17 +29,21 @@ use gtk::{gio, glib};
 
 use application::NetsleuthApplication;
 
-fn main() -> glib::ExitCode {
+fn main() -> ExitCode {
     // SAFETY: setlocale is not thread-safe, and no other thread exists yet.
     unsafe { setlocale(LocaleCategory::LcAll, "") };
     bindtextdomain("netsleuth", env!("LOCALEDIR")).expect("invalid locale directory");
     bind_textdomain_codeset("netsleuth", "UTF-8").expect("invalid codeset");
     textdomain("netsleuth").expect("invalid text domain");
 
+    if std::env::args_os().len() > 1 {
+        return cli::run();
+    }
+
     let resource =
         gio::Resource::from_data(&glib::Bytes::from_static(include_bytes!(env!("GRESOURCE"))))
             .expect("invalid embedded resources");
     gio::resources_register(&resource);
 
-    NetsleuthApplication::new().run()
+    NetsleuthApplication::new().run().into()
 }

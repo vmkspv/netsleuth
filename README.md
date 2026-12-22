@@ -44,18 +44,17 @@ echo "alias netsleuth='flatpak run io.github.vmkspv.netsleuth'" >> ~/.bashrc
   usage: netsleuth [ip_address] [-m MASK] [-s [NAME:]HOSTS] [--binary] [--hex] [-h] [-v]
 
   positional arguments:
-    ip_address            ip for calculation
+    ip_address                 ip for calculation
 
   options:
-    -m MASK, --mask MASK  subnet mask (default: 24)
-    -s [NAME:]HOSTS, --subnet [NAME:]HOSTS
-                          subnet to plan, can be repeated
-    --binary              show binary values
-    --hex                 show hexadecimal values
+    -m, --mask MASK            subnet mask (default: 24)
+    -s, --subnet [NAME:]HOSTS  subnet to plan, can be repeated
+    --binary                   show binary values
+    --hex                      show hexadecimal values
 
   general:
-    -h, --help            show this help message and exit
-    -v, --version         show version information and exit
+    -h, --help                 show this help message and exit
+    -v, --version              show version information and exit
   ```
 
 </details>
