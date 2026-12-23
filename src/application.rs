@@ -22,6 +22,8 @@ use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 
+use crate::window::NetsleuthWindow;
+
 mod imp {
     use super::*;
 
@@ -90,16 +92,7 @@ impl NetsleuthApplication {
     }
 
     fn new_window(&self) {
-        let view = adw::ToolbarView::new();
-        view.add_top_bar(&adw::HeaderBar::new());
-        adw::ApplicationWindow::builder()
-            .application(self)
-            .title("Netsleuth")
-            .default_width(460)
-            .default_height(640)
-            .content(&view)
-            .build()
-            .present();
+        NetsleuthWindow::new(self).present();
     }
 
     fn show_about(&self) {

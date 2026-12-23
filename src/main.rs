@@ -19,7 +19,11 @@
 
 mod application;
 mod cli;
+mod history;
+mod history_dialog;
+mod results;
 mod subnet;
+mod window;
 
 use std::process::ExitCode;
 

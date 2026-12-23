@@ -1,9 +1,18 @@
 gnome = import('gnome')
 
+blueprint = custom_target('blueprint',
+  input: files('window.blp'),
+  output: ['window.ui'],
+  command: [
+    find_program('blueprint-compiler', required: true),
+    'batch-compile', '@OUTDIR@', '@CURRENT_SOURCE_DIR@', '@INPUT@'
+  ]
+)
+
 resources = gnome.compile_resources('netsleuth',
   'netsleuth.gresource.xml',
   gresource_bundle: true,
-  dependencies: [appstream_file]
+  dependencies: [blueprint, appstream_file]
 )
 
 cargo = [find_program('sh'), files('../build-aux/cargo.sh')]

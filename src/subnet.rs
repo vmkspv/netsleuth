@@ -58,7 +58,6 @@ impl Field {
         }
     }
 
-    #[expect(dead_code, reason = "only the GUI needs untranslated keys")]
     pub fn key(self) -> &'static str {
         match self {
             Self::Address => "Address",
@@ -104,7 +103,6 @@ impl Category {
         }
     }
 
-    #[expect(dead_code, reason = "only the GUI needs untranslated keys")]
     pub fn key(self) -> &'static str {
         match self {
             Self::PrivateA => "Private (Class A)",
@@ -134,11 +132,7 @@ impl Category {
 
 pub enum Value {
     Address(Ipv4Addr),
-    Hosts {
-        count: u64,
-        #[expect(dead_code, reason = "only the GUI shows the formula")]
-        prefix: u8,
-    },
+    Hosts { count: u64, prefix: u8 },
     Category(Category),
     Text(String),
 }
@@ -176,6 +170,27 @@ pub fn subnet_name(name: &str, number: usize) -> String {
     } else {
         name.to_owned()
     }
+}
+
+fn digits(text: &str, count: usize) -> String {
+    text.chars()
+        .filter(char::is_ascii_digit)
+        .take(count)
+        .collect()
+}
+
+pub fn validate_ip_input(text: &str) -> String {
+    let octets: Vec<_> = text
+        .split('.')
+        .take(4)
+        .filter_map(|part| digits(part, 3).parse::<u16>().ok())
+        .map(|octet| octet.min(255).to_string())
+        .collect();
+    let mut result = octets.join(".");
+    if text.ends_with('.') && octets.len() < 4 {
+        result.push('.');
+    }
+    result
 }
 
 pub fn calculate(ip: Ipv4Addr, prefix: u8) -> Vec<Row> {
@@ -295,6 +310,18 @@ mod tests {
                 _ => panic!("the first row is the network"),
             })
             .collect())
+    }
+
+    #[test]
+    fn ip_input() {
+        for (typed, expected) in [
+            ("192.", "192."),
+            ("192..1", "192.1"),
+            ("999.1a.07.1234", "255.1.7.123"),
+            ("1.2.3.4.5", "1.2.3.4"),
+        ] {
+            assert_eq!(validate_ip_input(typed), expected);
+        }
     }
 
     #[test]

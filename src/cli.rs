@@ -24,6 +24,7 @@ use std::process::ExitCode;
 use gettextrs::gettext;
 use lexopt::{Arg, Parser};
 
+use crate::results;
 use crate::subnet::{self, Field, Row, Value};
 
 struct Options {
@@ -172,22 +173,10 @@ fn format_rows(rows: &[Row], binary: bool, hex: bool) -> String {
 
     let mut output = String::new();
     for (label, (_, value)) in labels.iter().zip(rows) {
-        let text = match value {
-            Value::Address(address) => address.to_string(),
-            Value::Hosts { count, .. } => count.to_string(),
-            Value::Category(category) => category.label(),
-            Value::Text(text) => text.clone(),
-        };
-        output += &format!("{label:width$}: {text}\n");
-        if let Value::Address(address) = value {
-            let [a, b, c, d] = address.octets();
-            if binary {
-                let line = format!("{a:08b}.{b:08b}.{c:08b}.{d:08b}");
-                output += &format!("{:width$}  {line}\n", "");
-            }
-            if hex {
-                let line = format!("{a:02X}.{b:02X}.{c:02X}.{d:02X}");
-                output += &format!("{:width$}  {line}\n", "");
+        output += &format!("{label:width$}: {}\n", results::plain(value));
+        if let Value::Address(address) = *value {
+            for (_, form) in results::representations(address, binary, hex) {
+                output += &format!("{:width$}  {form}\n", "");
             }
         }
     }
