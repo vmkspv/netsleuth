@@ -112,7 +112,7 @@ impl History {
         self.save();
     }
 
-    pub fn save(&self) {
+    fn save(&self) {
         let mut json = Vec::new();
         let formatter = PrettyFormatter::with_indent(b"    ");
         self.items

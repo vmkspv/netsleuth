@@ -17,18 +17,23 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::cell::{OnceCell, RefCell};
+
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 
+use crate::history::History;
 use crate::window::NetsleuthWindow;
 
 mod imp {
     use super::*;
 
     #[derive(Default)]
-    pub struct NetsleuthApplication;
+    pub struct NetsleuthApplication {
+        pub history: OnceCell<RefCell<History>>,
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for NetsleuthApplication {
@@ -45,6 +50,12 @@ mod imp {
     }
 
     impl ApplicationImpl for NetsleuthApplication {
+        fn startup(&self) {
+            self.parent_startup();
+            self.history
+                .get_or_init(|| RefCell::new(History::load(History::default_path())));
+        }
+
         fn activate(&self) {
             self.obj().new_window();
         }
@@ -65,6 +76,10 @@ impl NetsleuthApplication {
         glib::Object::builder()
             .property("application-id", "io.github.vmkspv.netsleuth")
             .build()
+    }
+
+    pub fn history(&self) -> &RefCell<History> {
+        self.imp().history.get().expect("loaded at startup")
     }
 
     fn setup_actions(&self) {

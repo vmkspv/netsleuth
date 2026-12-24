@@ -17,7 +17,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use std::cell::{OnceCell, RefCell};
+use std::cell::RefCell;
 use std::net::Ipv4Addr;
 use std::time::Duration;
 
@@ -26,7 +26,8 @@ use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 
-use crate::history::{History, HistoryItem};
+use crate::application::NetsleuthApplication;
+use crate::history::HistoryItem;
 use crate::planner::NetsleuthPlanner;
 use crate::subnet::{self, Row};
 use crate::{history_dialog, results};
@@ -71,7 +72,6 @@ mod imp {
         pub planner: TemplateChild<NetsleuthPlanner>,
 
         pub rows: RefCell<Vec<Row>>,
-        pub history: OnceCell<RefCell<History>>,
     }
 
     #[glib::object_subclass]
@@ -96,20 +96,12 @@ mod imp {
             self.parent_constructed();
             setup_mask_dropdown(&self.mask_dropdown);
             self.calculate_button.set_sensitive(false);
-            self.obj().history();
             self.obj().show_fact_of_the_day();
         }
     }
 
     impl WidgetImpl for NetsleuthWindow {}
-
-    impl WindowImpl for NetsleuthWindow {
-        fn close_request(&self) -> glib::Propagation {
-            self.obj().history().borrow().save();
-            self.parent_close_request()
-        }
-    }
-
+    impl WindowImpl for NetsleuthWindow {}
     impl ApplicationWindowImpl for NetsleuthWindow {}
     impl AdwApplicationWindowImpl for NetsleuthWindow {}
 
@@ -183,14 +175,14 @@ glib::wrapper! {
 }
 
 impl NetsleuthWindow {
-    pub fn new(app: &impl IsA<gtk::Application>) -> Self {
+    pub fn new(app: &NetsleuthApplication) -> Self {
         glib::Object::builder().property("application", app).build()
     }
 
-    pub fn history(&self) -> &RefCell<History> {
-        self.imp()
-            .history
-            .get_or_init(|| RefCell::new(History::load(History::default_path())))
+    pub fn app(&self) -> NetsleuthApplication {
+        self.application()
+            .and_downcast()
+            .expect("the window belongs to the application")
     }
 
     pub fn show_toast(&self, message: &str) {
@@ -260,7 +252,7 @@ impl NetsleuthWindow {
         };
         let mask = imp.mask_dropdown.selected() as u8;
 
-        self.history().borrow_mut().add(HistoryItem {
+        self.app().history().borrow_mut().add(HistoryItem {
             ip: text.into(),
             mask,
             subnets: None,

@@ -90,7 +90,7 @@ pub fn present(window: &NetsleuthWindow, planner: bool) {
         clear_button,
         move || {
             list.remove_all();
-            for item in window.history().borrow().items(planner) {
+            for item in window.app().history().borrow().items(planner) {
                 list.append(&history_row(&window, &dialog, item.clone()));
             }
             let empty = list.first_child().is_none();
@@ -106,7 +106,7 @@ pub fn present(window: &NetsleuthWindow, planner: bool) {
         #[weak]
         toast_overlay,
         move |_| {
-            let removed = window.history().borrow_mut().clear(planner);
+            let removed = window.app().history().borrow_mut().clear(planner);
             fill();
 
             let toast = cleared_toast();
@@ -116,7 +116,7 @@ pub fn present(window: &NetsleuthWindow, planner: bool) {
                 #[strong]
                 fill,
                 move |_| {
-                    window.history().borrow_mut().restore(removed.clone());
+                    window.app().history().borrow_mut().restore(removed.clone());
                     fill();
                 }
             ));

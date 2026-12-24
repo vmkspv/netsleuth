@@ -271,7 +271,7 @@ impl NetsleuthPlanner {
                 return;
             }
         };
-        window.history().borrow_mut().add(HistoryItem {
+        window.app().history().borrow_mut().add(HistoryItem {
             ip: text.into(),
             mask,
             subnets: Some(entered),
