@@ -1,0 +1,117 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $NetsleuthPlanner: Adw.NavigationPage {
+  title: _("Subnet Planner");
+  tag: "vlsm";
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+      vscrollbar-policy: automatic;
+
+      child: Adw.Clamp {
+        maximum-size: 420;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 16;
+          margin-top: 24;
+          margin-bottom: 24;
+          margin-start: 16;
+          margin-end: 16;
+
+          Adw.PreferencesGroup {
+            title: _("Network");
+
+            Adw.EntryRow vlsm_ip_entry {
+              title: _("IP Address");
+              changed => $on_ip_entry_changed() swapped;
+              entry-activated => $on_ip_entry_activate() swapped;
+
+              [suffix]
+              Button vlsm_history_button {
+                icon-name: "document-open-recent-symbolic";
+                tooltip-text: _("History");
+                valign: center;
+                clicked => $on_history_button_clicked() swapped;
+                styles ["flat"]
+              }
+            }
+
+            Adw.ComboRow vlsm_mask_dropdown {
+              title: _("Subnet Mask");
+              enable-search: true;
+              search-match-mode: substring;
+              notify::selected => $on_vlsm_mask_changed() swapped;
+            }
+          }
+
+          Adw.PreferencesGroup {
+            title: _("Subnets");
+
+            ListBox vlsm_subnets_box {
+              styles ["boxed-list"]
+
+              Adw.ButtonRow {
+                title: _("Add Subnet");
+                start-icon-name: "list-add-symbolic";
+                activated => $on_add_subnet_clicked() swapped;
+              }
+            }
+          }
+
+          Box {
+            margin-top: 4;
+            margin-bottom: 4;
+            halign: center;
+
+            Button vlsm_calculate_button {
+              label: _("Calculate");
+              valign: center;
+              width-request: 150;
+              focus-on-click: false;
+              clicked => $on_vlsm_calculate_clicked() swapped;
+              styles ["pill", "suggested-action"]
+            }
+          }
+
+          Adw.PreferencesGroup vlsm_results_group {
+            title: _("Results");
+            visible: false;
+
+            [header-suffix]
+            Box {
+              halign: end;
+              spacing: 1;
+              styles ["linked"]
+
+              Button {
+                icon-name: "edit-copy-symbolic";
+                tooltip-text: _("Copy All");
+                valign: center;
+                clicked => $on_vlsm_copy_all_clicked() swapped;
+                styles ["flat"]
+              }
+
+              Button {
+                icon-name: "document-save-symbolic";
+                tooltip-text: _("Export");
+                valign: center;
+                clicked => $on_vlsm_export_clicked() swapped;
+                styles ["flat"]
+              }
+            }
+
+            ListBox vlsm_results_box {
+              styles ["boxed-list"]
+            }
+          }
+        };
+      };
+    };
+  };
+}

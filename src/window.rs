@@ -27,6 +27,7 @@ use gettextrs::gettext;
 use gtk::{gio, glib};
 
 use crate::history::{History, HistoryItem};
+use crate::planner::NetsleuthPlanner;
 use crate::subnet::{self, Row};
 use crate::{history_dialog, results};
 
@@ -38,6 +39,8 @@ mod imp {
     pub struct NetsleuthWindow {
         #[template_child]
         pub toast_overlay: TemplateChild<adw::ToastOverlay>,
+        #[template_child]
+        pub navigation_view: TemplateChild<adw::NavigationView>,
         #[template_child]
         pub split_view: TemplateChild<adw::NavigationSplitView>,
         #[template_child]
@@ -64,6 +67,8 @@ mod imp {
         pub results_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
         pub results_box: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        pub planner: TemplateChild<NetsleuthPlanner>,
 
         pub rows: RefCell<Vec<Row>>,
         pub history: OnceCell<RefCell<History>>,
@@ -76,6 +81,7 @@ mod imp {
         type ParentType = adw::ApplicationWindow;
 
         fn class_init(klass: &mut Self::Class) {
+            NetsleuthPlanner::ensure_type();
             klass.bind_template();
             klass.bind_template_callbacks();
         }
@@ -136,7 +142,7 @@ mod imp {
 
         #[template_callback]
         fn on_history_button_clicked(&self) {
-            history_dialog::present(&self.obj());
+            history_dialog::present(&self.obj(), false);
         }
 
         #[template_callback]
@@ -152,6 +158,12 @@ mod imp {
             let (binary, hex) = window.shown_representations();
             let data = results::json_object(&self.rows.borrow(), binary, hex);
             results::export(&window, &data.into());
+        }
+
+        #[template_callback]
+        fn on_subnet_planner_activated(&self) {
+            self.planner.reset();
+            self.navigation_view.push_by_tag("vlsm");
         }
 
         #[template_callback]
@@ -201,9 +213,14 @@ impl NetsleuthWindow {
 
     pub fn show_history_item(&self, item: &HistoryItem) {
         let imp = self.imp();
-        imp.ip_entry.set_text(&item.ip);
-        imp.mask_dropdown.set_selected(item.mask.into());
-        self.calculate();
+        match &item.subnets {
+            Some(subnets) => imp.planner.show_plan(&item.ip, item.mask, subnets),
+            None => {
+                imp.ip_entry.set_text(&item.ip);
+                imp.mask_dropdown.set_selected(item.mask.into());
+                self.calculate();
+            }
+        }
         let message = gettext("Calculated: {ip}/{mask}")
             .replace("{ip}", &item.ip)
             .replace("{mask}", &item.mask.to_string());
@@ -299,7 +316,7 @@ impl NetsleuthWindow {
     }
 }
 
-fn setup_mask_dropdown(dropdown: &adw::ComboRow) {
+pub fn setup_mask_dropdown(dropdown: &adw::ComboRow) {
     let masks: gtk::StringList = (0..=32)
         .map(|prefix| format!("{prefix} - {}", subnet::netmask(prefix)))
         .collect();
@@ -313,7 +330,7 @@ fn setup_mask_dropdown(dropdown: &adw::ComboRow) {
 }
 
 // An entry cannot be rewritten from inside its own `changed` signal.
-fn clean_up_ip_later(entry: &adw::EntryRow, button: &gtk::Button) {
+pub fn clean_up_ip_later(entry: &adw::EntryRow, button: &gtk::Button) {
     glib::timeout_add_local_once(
         Duration::ZERO,
         glib::clone!(

@@ -21,6 +21,7 @@ mod application;
 mod cli;
 mod history;
 mod history_dialog;
+mod planner;
 mod results;
 mod subnet;
 mod window;

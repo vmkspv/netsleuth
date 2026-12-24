@@ -3,8 +3,9 @@ data/io.github.vmkspv.netsleuth.metainfo.xml.in
 src/application.rs
 src/cli.rs
 src/history_dialog.rs
+src/planner.blp
+src/planner.rs
 src/results.rs
 src/subnet.rs
 src/window.blp
-src/window.py
 src/window.rs

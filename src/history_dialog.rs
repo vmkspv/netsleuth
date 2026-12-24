@@ -27,7 +27,7 @@ use crate::history::HistoryItem;
 use crate::subnet;
 use crate::window::NetsleuthWindow;
 
-pub fn present(window: &NetsleuthWindow) {
+pub fn present(window: &NetsleuthWindow, planner: bool) {
     let list = gtk::ListBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .css_classes(["boxed-list-separate", "history-list"])
@@ -90,7 +90,7 @@ pub fn present(window: &NetsleuthWindow) {
         clear_button,
         move || {
             list.remove_all();
-            for item in window.history().borrow().items(false) {
+            for item in window.history().borrow().items(planner) {
                 list.append(&history_row(&window, &dialog, item.clone()));
             }
             let empty = list.first_child().is_none();
@@ -106,7 +106,7 @@ pub fn present(window: &NetsleuthWindow) {
         #[weak]
         toast_overlay,
         move |_| {
-            let removed = window.history().borrow_mut().clear(false);
+            let removed = window.history().borrow_mut().clear(planner);
             fill();
 
             let toast = cleared_toast();
@@ -141,9 +141,19 @@ fn history_row(
     dialog: &adw::Dialog,
     item: HistoryItem,
 ) -> adw::ActionRow {
+    let subtitle = match &item.subnets {
+        Some(subnets) => {
+            let names: Vec<_> = (1..)
+                .zip(subnets)
+                .map(|(number, (name, _))| subnet::subnet_name(name, number))
+                .collect();
+            names.join(", ")
+        }
+        None => subnet::netmask(item.mask).to_string(),
+    };
     let row = adw::ActionRow::builder()
         .title(format!("{}/{}", item.ip, item.mask))
-        .subtitle(subnet::netmask(item.mask).to_string())
+        .subtitle(glib::markup_escape_text(&subtitle))
         .subtitle_lines(1)
         .activatable(true)
         .build();

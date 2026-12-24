@@ -24,7 +24,7 @@ use gettextrs::gettext;
 use gtk::{gio, glib};
 use serde_json::{Map, json};
 
-use crate::subnet::{Field, Row, Value};
+use crate::subnet::{Field, PlannedSubnet, Row, Value};
 use crate::window::NetsleuthWindow;
 
 pub fn representations(address: Ipv4Addr, binary: bool, hex: bool) -> Vec<(&'static str, String)> {
@@ -141,6 +141,26 @@ pub fn json_object(rows: &[Row], binary: bool, hex: bool) -> Map<String, serde_j
             (field.key().into(), value)
         })
         .collect()
+}
+
+pub fn plan_copy_text(plan: &[PlannedSubnet]) -> String {
+    let blocks: Vec<_> = plan
+        .iter()
+        .map(|subnet| {
+            let rows = copy_text(&subnet.rows, false, false);
+            format!("{}\n{rows}", subnet.name)
+        })
+        .collect();
+    blocks.join("\n\n")
+}
+
+pub fn plan_json(plan: &[PlannedSubnet]) -> serde_json::Value {
+    let subnets = plan.iter().map(|subnet| {
+        let mut object = Map::from_iter([("Name".into(), subnet.name.as_str().into())]);
+        object.extend(json_object(&subnet.rows, false, false));
+        serde_json::Value::Object(object)
+    });
+    subnets.collect()
 }
 
 pub fn export(window: &NetsleuthWindow, data: &serde_json::Value) {

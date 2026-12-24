@@ -101,6 +101,21 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
                       }
                     }
 
+                    Adw.PreferencesGroup {
+                      Adw.ActionRow {
+                        title: _("Subnet Planner");
+                        subtitle: _("Divide a network by host count");
+                        activatable: true;
+                        activated => $on_subnet_planner_activated() swapped;
+
+                        [suffix]
+                        Image {
+                          icon-name: "go-next-symbolic";
+                          styles ["dimmed"]
+                        }
+                      }
+                    }
+
                     Box {
                       margin-top: 4;
                       margin-bottom: 4;
@@ -240,6 +255,8 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
           };
         };
       }
+
+      $NetsleuthPlanner planner {}
     };
   };
 }

@@ -1,8 +1,8 @@
 gnome = import('gnome')
 
 blueprint = custom_target('blueprint',
-  input: files('window.blp'),
-  output: ['window.ui'],
+  input: files('window.blp', 'planner.blp'),
+  output: ['window.ui', 'planner.ui'],
   command: [
     find_program('blueprint-compiler', required: true),
     'batch-compile', '@OUTDIR@', '@CURRENT_SOURCE_DIR@', '@INPUT@'
