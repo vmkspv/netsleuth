@@ -180,15 +180,26 @@ fn digits(text: &str, count: usize) -> String {
 }
 
 pub fn validate_ip_input(text: &str) -> String {
-    let octets: Vec<_> = text
+    let (address, prefix) = match text.split_once('/') {
+        Some((address, prefix)) => (address, Some(prefix)),
+        None => (text, None),
+    };
+    let octets: Vec<_> = address
         .split('.')
         .take(4)
         .filter_map(|part| digits(part, 3).parse::<u16>().ok())
         .map(|octet| octet.min(255).to_string())
         .collect();
     let mut result = octets.join(".");
-    if text.ends_with('.') && octets.len() < 4 {
-        result.push('.');
+    if octets.len() < 4 {
+        if address.ends_with('.') {
+            result.push('.');
+        }
+    } else if let Some(prefix) = prefix {
+        result.push('/');
+        if let Ok(prefix) = digits(prefix, 2).parse::<u8>() {
+            result += &prefix.min(32).to_string();
+        }
     }
     result
 }
@@ -328,6 +339,10 @@ mod tests {
             ("192..1", "192.1"),
             ("999.1a.07.1234", "255.1.7.123"),
             ("1.2.3.4.5", "1.2.3.4"),
+            ("1.2.3/24", "1.2.3"),
+            ("1.2.3.4/", "1.2.3.4/"),
+            ("1.2.3.4/24", "1.2.3.4/24"),
+            ("1.2.3.4/33", "1.2.3.4/32"),
         ] {
             assert_eq!(validate_ip_input(typed), expected);
         }

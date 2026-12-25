@@ -94,7 +94,7 @@ mod imp {
     impl ObjectImpl for NetsleuthWindow {
         fn constructed(&self) {
             self.parent_constructed();
-            setup_mask_dropdown(&self.mask_dropdown);
+            setup_mask_dropdown(&self.mask_dropdown, &self.ip_entry);
             self.calculate_button.set_sensitive(false);
             self.obj().show_fact_of_the_day();
         }
@@ -124,7 +124,7 @@ mod imp {
 
         #[template_callback]
         fn on_ip_entry_changed(&self) {
-            clean_up_ip_later(&self.ip_entry, &self.calculate_button);
+            clean_up_ip_later(&self.ip_entry, &self.mask_dropdown, &self.calculate_button);
         }
 
         #[template_callback]
@@ -246,14 +246,13 @@ impl NetsleuthWindow {
 
     fn calculate(&self) {
         let imp = self.imp();
-        let text = imp.ip_entry.text();
-        let Ok(ip) = text.parse::<Ipv4Addr>() else {
+        let Some((address, ip)) = take_address(&imp.ip_entry) else {
             return;
         };
         let mask = imp.mask_dropdown.selected() as u8;
 
         self.app().history().borrow_mut().add(HistoryItem {
-            ip: text.into(),
+            ip: address,
             mask,
             subnets: None,
         });
@@ -308,7 +307,7 @@ impl NetsleuthWindow {
     }
 }
 
-pub fn setup_mask_dropdown(dropdown: &adw::ComboRow) {
+pub fn setup_mask_dropdown(dropdown: &adw::ComboRow, entry: &adw::EntryRow) {
     let masks: gtk::StringList = (0..=32)
         .map(|prefix| format!("{prefix} - {}", subnet::netmask(prefix)))
         .collect();
@@ -319,15 +318,43 @@ pub fn setup_mask_dropdown(dropdown: &adw::ComboRow) {
         gtk::Expression::NONE,
         "string",
     )));
+    dropdown.connect_selected_notify(glib::clone!(
+        #[weak]
+        entry,
+        move |dropdown| {
+            let text = entry.text();
+            if let Some((address, prefix)) = text.split_once('/')
+                && prefix.parse() != Ok(dropdown.selected())
+            {
+                entry.set_text(address);
+            }
+        }
+    ));
+}
+
+fn without_prefix(text: &str) -> &str {
+    text.split_once('/').map_or(text, |(address, _)| address)
+}
+
+pub fn take_address(entry: &adw::EntryRow) -> Option<(String, Ipv4Addr)> {
+    let text = entry.text();
+    let address = without_prefix(&text);
+    let ip = address.parse().ok()?;
+    if address != text {
+        entry.set_text(address);
+    }
+    Some((address.into(), ip))
 }
 
 // An entry cannot be rewritten from inside its own `changed` signal.
-pub fn clean_up_ip_later(entry: &adw::EntryRow, button: &gtk::Button) {
+pub fn clean_up_ip_later(entry: &adw::EntryRow, dropdown: &adw::ComboRow, button: &gtk::Button) {
     glib::timeout_add_local_once(
         Duration::ZERO,
         glib::clone!(
             #[weak]
             entry,
+            #[weak]
+            dropdown,
             #[weak]
             button,
             move || {
@@ -337,7 +364,12 @@ pub fn clean_up_ip_later(entry: &adw::EntryRow, button: &gtk::Button) {
                     entry.set_text(&clean);
                     entry.set_position(-1);
                 }
-                button.set_sensitive(clean.parse::<Ipv4Addr>().is_ok());
+                if let Some((_, prefix)) = clean.split_once('/')
+                    && let Ok(prefix) = prefix.parse()
+                {
+                    dropdown.set_selected(prefix);
+                }
+                button.set_sensitive(without_prefix(&clean).parse::<Ipv4Addr>().is_ok());
             }
         ),
     );

@@ -18,7 +18,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::RefCell;
-use std::net::Ipv4Addr;
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
@@ -72,7 +71,7 @@ mod imp {
     impl ObjectImpl for NetsleuthPlanner {
         fn constructed(&self) {
             self.parent_constructed();
-            window::setup_mask_dropdown(&self.vlsm_mask_dropdown);
+            window::setup_mask_dropdown(&self.vlsm_mask_dropdown, &self.vlsm_ip_entry);
             self.vlsm_calculate_button.set_sensitive(false);
         }
     }
@@ -84,7 +83,11 @@ mod imp {
     impl NetsleuthPlanner {
         #[template_callback]
         fn on_ip_entry_changed(&self) {
-            window::clean_up_ip_later(&self.vlsm_ip_entry, &self.vlsm_calculate_button);
+            window::clean_up_ip_later(
+                &self.vlsm_ip_entry,
+                &self.vlsm_mask_dropdown,
+                &self.vlsm_calculate_button,
+            );
         }
 
         #[template_callback]
@@ -242,8 +245,7 @@ impl NetsleuthPlanner {
 
     fn calculate(&self) {
         let imp = self.imp();
-        let text = imp.vlsm_ip_entry.text();
-        let Ok(ip) = text.parse::<Ipv4Addr>() else {
+        let Some((address, ip)) = window::take_address(&imp.vlsm_ip_entry) else {
             return;
         };
         let mask = imp.vlsm_mask_dropdown.selected() as u8;
@@ -272,7 +274,7 @@ impl NetsleuthPlanner {
             }
         };
         window.app().history().borrow_mut().add(HistoryItem {
-            ip: text.into(),
+            ip: address,
             mask,
             subnets: Some(entered),
         });
