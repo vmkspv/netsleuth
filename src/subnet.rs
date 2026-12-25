@@ -193,6 +193,15 @@ pub fn validate_ip_input(text: &str) -> String {
     result
 }
 
+pub fn parse_cidr(text: &str) -> Option<(Ipv4Addr, u8)> {
+    let (address, prefix) = text.split_once('/')?;
+    if prefix.len() > 2 || !prefix.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let prefix = prefix.parse().ok().filter(|&prefix| prefix <= 32)?;
+    Some((address.parse().ok()?, prefix))
+}
+
 pub fn calculate(ip: Ipv4Addr, prefix: u8) -> Vec<Row> {
     let mask = netmask(prefix);
     let network = ip.to_bits() & mask.to_bits();

@@ -23,6 +23,7 @@ mod history;
 mod history_dialog;
 mod planner;
 mod results;
+mod search_provider;
 mod subnet;
 mod window;
 
@@ -41,7 +42,10 @@ fn main() -> ExitCode {
     bind_textdomain_codeset("netsleuth", "UTF-8").expect("invalid codeset");
     textdomain("netsleuth").expect("invalid text domain");
 
-    if std::env::args_os().len() > 1 {
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|argument| argument != "--gapplication-service")
+    {
         return cli::run();
     }
 

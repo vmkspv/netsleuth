@@ -25,6 +25,7 @@ use gettextrs::gettext;
 use gtk::{gio, glib};
 
 use crate::history::History;
+use crate::search_provider;
 use crate::window::NetsleuthWindow;
 
 mod imp {
@@ -33,6 +34,7 @@ mod imp {
     #[derive(Default)]
     pub struct NetsleuthApplication {
         pub history: OnceCell<RefCell<History>>,
+        search_provider: RefCell<Option<gio::RegistrationId>>,
     }
 
     #[glib::object_subclass]
@@ -54,6 +56,30 @@ mod imp {
             self.parent_startup();
             self.history
                 .get_or_init(|| RefCell::new(History::load(History::default_path())));
+            let app = self.obj();
+            if app.flags().contains(gio::ApplicationFlags::IS_SERVICE) {
+                app.set_inactivity_timeout(10_000);
+            }
+        }
+
+        fn dbus_register(
+            &self,
+            connection: &gio::DBusConnection,
+            object_path: &str,
+        ) -> Result<(), glib::Error> {
+            self.parent_dbus_register(connection, object_path)?;
+            let id = search_provider::register(&self.obj(), connection, object_path)?;
+            self.search_provider.replace(Some(id));
+            Ok(())
+        }
+
+        fn dbus_unregister(&self, connection: &gio::DBusConnection, object_path: &str) {
+            if let Some(id) = self.search_provider.take() {
+                connection
+                    .unregister_object(id)
+                    .expect("registered on this connection");
+            }
+            self.parent_dbus_unregister(connection, object_path);
         }
 
         fn activate(&self) {

@@ -1,0 +1,5 @@
+[Shell Search Provider]
+DesktopId=io.github.vmkspv.netsleuth.desktop
+BusName=io.github.vmkspv.netsleuth
+ObjectPath=/io/github/vmkspv/netsleuth/SearchProvider
+Version=2
