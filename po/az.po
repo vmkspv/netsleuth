@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netsleuth\n"
 "Report-Msgid-Bugs-To: https://github.com/vmkspv/netsleuth/issues\n"
-"POT-Creation-Date: 2026-11-05 13:00+0300\n"
+"POT-Creation-Date: 2026-12-25 12:30+0300\n"
 "PO-Revision-Date: 2026-12-11 10:35+0000\n"
 "Last-Translator: Jamal Kamaladdinoglu <jamalkamaladdin@gmail.com>\n"
 "Language-Team: Azerbaijani\n"
@@ -26,8 +26,7 @@ msgstr "Netsleuth"
 msgid "IP Subnet Calculator"
 msgstr "IP altşəbəkə kalkulyatoru"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons!
-#. The list MUST also end with a semicolon!
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/io.github.vmkspv.netsleuth.desktop.in:11
 msgid "Network;IP;Subnet;Mask;Host;Calculator;"
 msgstr "Network;IP;Subnet;Mask;Host;Calculator;Şəbəkə;Altşəbəkə;Maska;Qovşaq;Kalkulyator;"
@@ -36,7 +35,7 @@ msgstr "Network;IP;Subnet;Mask;Host;Calculator;Şəbəkə;Altşəbəkə;Maska;Qo
 msgid "Calculate IP subnets"
 msgstr "IP altşəbəkələrini hesablayın"
 
-#: data/io.github.vmkspv.netsleuth.metainfo.xml.in:9 src/cmdline.py:34
+#: data/io.github.vmkspv.netsleuth.metainfo.xml.in:9 src/cli.rs:196
 msgid ""
 "A simple utility for the calculation and analysis of IP subnet values, "
 "designed to simplify network configuration tasks."
@@ -60,140 +59,26 @@ msgstr "Altşəbəkə planlayıcısı"
 msgid "Split view layout"
 msgstr "Bölünmüş görünüş düzəni"
 
-#: src/calculator.py:41 src/window.py:469
-msgid "Address"
-msgstr "Ünvan"
+#. Translators: Replace with your name and a link to GitHub profile, one translator per line.
+#: src/application.rs:146
+msgid "translator-credits"
+msgstr "Jamal Kamaladdinoglu https://github.com/jamalkamaladdin"
 
-#: src/calculator.py:42 src/calculator.py:75 src/window.py:470
-msgid "Netmask"
-msgstr "Şəbəkə maskası"
+#. Translators: Metainfo and translations for the Lenspect <https://github.com/vmkspv/lenspect>
+#: src/application.rs:155
+msgid "Scan files for threats"
+msgstr "Faylları təhdidlərə qarşı yoxlayın"
 
-#: src/calculator.py:43 src/window.py:471
-msgid "Wildcard"
-msgstr "Əks maska"
-
-#: src/calculator.py:44 src/calculator.py:74 src/window.blp:283
-#: src/window.py:472 src/window.py:611
-msgid "Network"
-msgstr "Şəbəkə"
-
-#: src/calculator.py:45 src/calculator.py:78 src/window.py:473
-msgid "Broadcast"
-msgstr "Yayım ünvanı"
-
-#: src/calculator.py:46 src/calculator.py:76 src/window.py:474
-msgid "First Host"
-msgstr "İlk qovşaq"
-
-#: src/calculator.py:47 src/calculator.py:77 src/window.py:475
-msgid "Last Host"
-msgstr "Son qovşaq"
-
-#: src/calculator.py:48 src/calculator.py:80 src/window.py:136
-#: src/window.py:477
-msgid "Total Hosts"
-msgstr "Qovşaqların ümumi sayı"
-
-#: src/calculator.py:49 src/window.py:478
-msgid "Category"
-msgstr "Kateqoriya"
-
-#: src/calculator.py:50 src/window.py:479
-msgid "PTR Record"
-msgstr "PTR qeydi"
-
-#: src/calculator.py:51 src/window.py:480
-msgid "IPv4 Mapped Address"
-msgstr "IPv4 ilə əlaqələndirilmiş ünvan"
-
-#: src/calculator.py:52 src/window.py:481
-msgid "6to4 Prefix"
-msgstr "6to4 prefiksi"
-
-#: src/calculator.py:56 src/calculator.py:62 src/calculator.py:64
-#: src/calculator.py:71 src/cmdline.py:158 src/cmdline.py:159
-#: src/cmdline.py:180 src/window.py:597
+#: src/cli.rs:54
 msgid "Error"
 msgstr "Xəta"
 
-#: src/calculator.py:56 src/calculator.py:62 src/cmdline.py:180
+#: src/cli.rs:61
 msgid "Invalid IP address or mask"
 msgstr "Yanlış IP ünvanı və ya maska"
 
-#: src/calculator.py:64
-msgid "Invalid number of hosts"
-msgstr "Yanlış qovşaq sayı"
-
-#: src/calculator.py:71
-msgid "Subnets do not fit in the network"
-msgstr "Altşəbəkələr şəbəkəyə sığmır"
-
-#: src/calculator.py:79 src/window.py:476 src/window.py:553
-msgid "Required Hosts"
-msgstr "Tələb olunan qovşaqlar"
-
-#: src/calculator.py:106 src/window.py:482
-msgid "Private (Class A)"
-msgstr "Özəl (A sinfi)"
-
-#: src/calculator.py:107 src/window.py:483
-msgid "Private (Class B)"
-msgstr "Özəl (B sinfi)"
-
-#: src/calculator.py:108 src/window.py:484
-msgid "Private (Class C)"
-msgstr "Özəl (C sinfi)"
-
-#: src/calculator.py:109 src/window.py:485
-msgid "Loopback"
-msgstr "Özünə yönləndirmə"
-
-#: src/calculator.py:110 src/window.py:486
-msgid "Link-Local (APIPA)"
-msgstr "Yerli bağlantı (APIPA)"
-
-#: src/calculator.py:111 src/window.py:487
-msgid "Multicast"
-msgstr "Çoxünvanlı yayım"
-
-#: src/calculator.py:112 src/window.py:488
-msgid "Reserved"
-msgstr "Ehtiyatda saxlanılıb"
-
-#: src/calculator.py:115 src/window.py:489
-msgid "Public"
-msgstr "Açıq"
-
-#: src/cmdline.py:42
-msgid "ip for calculation"
-msgstr "hesablanacaq IP ünvanı"
-
-#: src/cmdline.py:48
-msgid "subnet mask (default: 24)"
-msgstr "altşəbəkə maskası (standart: 24)"
-
-#: src/cmdline.py:55
-msgid "subnet to plan, can be repeated"
-msgstr "planlaşdırılacaq altşəbəkə, təkrarlana bilər"
-
-#: src/cmdline.py:60
-msgid "show binary values"
-msgstr "ikilik dəyərləri göstər"
-
-#: src/cmdline.py:65
-msgid "show hexadecimal values"
-msgstr "onaltılıq dəyərləri göstər"
-
-#: src/cmdline.py:71
-msgid "show this help message and exit"
-msgstr "bu yardım mətnini göstər və çıx"
-
-#: src/cmdline.py:76
-msgid "show version information and exit"
-msgstr "versiya məlumatını göstər və çıx"
-
-#: src/cmdline.py:134
-#, python-brace-format
+#: src/cli.rs:131
+#, rust-format
 msgid ""
 "netsleuth {version}\n"
 "Copyright (C) 2024-2026 Vladimir Kosolapov\n"
@@ -213,31 +98,227 @@ msgstr ""
 "\n"
 "Xətaları bildirin: <https://github.com/vmkspv/netsleuth/issues>."
 
-#: src/cmdline.py:150 src/window.py:300 src/window.py:546 src/window.py:582
-#, python-brace-format
-msgid "Subnet {number}"
-msgstr "Altşəbəkə {number}"
-
-#: src/cmdline.py:172
-msgid "options"
-msgstr "seçimlər"
-
-#: src/cmdline.py:173
-msgid "general"
-msgstr "ümumi"
-
-#: src/cmdline.py:176
-msgid "positional arguments"
-msgstr "mövqeli arqumentlər"
-
-#: src/cmdline.py:177
+#: src/cli.rs:193
 msgid "usage:"
 msgstr "istifadə:"
 
-#. Translators: Metainfo and translations for the Lenspect <https://github.com/vmkspv/lenspect>
-#: src/main.py:76
-msgid "Scan files for threats"
-msgstr "Faylları təhdidlərə qarşı yoxlayın"
+#: src/cli.rs:204
+msgid "positional arguments"
+msgstr "mövqeli arqumentlər"
+
+#: src/cli.rs:205
+msgid "ip for calculation"
+msgstr "hesablanacaq IP ünvanı"
+
+#: src/cli.rs:208
+msgid "options"
+msgstr "seçimlər"
+
+#: src/cli.rs:210
+msgid "subnet mask (default: 24)"
+msgstr "altşəbəkə maskası (standart: 24)"
+
+#: src/cli.rs:213
+msgid "subnet to plan, can be repeated"
+msgstr "planlaşdırılacaq altşəbəkə, təkrarlana bilər"
+
+#: src/cli.rs:215
+msgid "show binary values"
+msgstr "ikilik dəyərləri göstər"
+
+#: src/cli.rs:216
+msgid "show hexadecimal values"
+msgstr "onaltılıq dəyərləri göstər"
+
+#: src/cli.rs:220
+msgid "general"
+msgstr "ümumi"
+
+#: src/cli.rs:222
+msgid "show this help message and exit"
+msgstr "bu yardım mətnini göstər və çıx"
+
+#: src/cli.rs:225
+msgid "show version information and exit"
+msgstr "versiya məlumatını göstər və çıx"
+
+#: src/history_dialog.rs:37
+msgid "No History"
+msgstr "Tarixçə yoxdur"
+
+#: src/history_dialog.rs:38
+msgid "Your calculation history will appear here"
+msgstr "Hesablama tarixçəniz burada görünəcək"
+
+#: src/history_dialog.rs:47
+msgid "Clear"
+msgstr "Təmizlə"
+
+#: src/history_dialog.rs:74 src/planner.blp:38 src/window.blp:78
+msgid "History"
+msgstr "Tarixçə"
+
+#: src/history_dialog.rs:134
+msgid "History cleared"
+msgstr "Tarixçə təmizləndi"
+
+#: src/history_dialog.rs:135
+msgid "Undo"
+msgstr "Geri al"
+
+#: src/planner.blp:5 src/window.blp:106
+msgid "Subnet Planner"
+msgstr "Altşəbəkə planlayıcısı"
+
+#: src/planner.blp:28 src/subnet.rs:48
+msgid "Network"
+msgstr "Şəbəkə"
+
+#: src/planner.blp:31 src/window.blp:71
+msgid "IP Address"
+msgstr "IP ünvanı"
+
+#: src/planner.blp:46 src/window.blp:86
+msgid "Subnet Mask"
+msgstr "Altşəbəkə maskası"
+
+#: src/planner.blp:54
+msgid "Subnets"
+msgstr "Altşəbəkələr"
+
+#: src/planner.blp:60
+msgid "Add Subnet"
+msgstr "Altşəbəkə əlavə et"
+
+#: src/planner.blp:73 src/window.blp:125
+msgid "Calculate"
+msgstr "Hesabla"
+
+#: src/planner.blp:83 src/window.blp:143 src/window.blp:180 src/window.blp:186
+msgid "Results"
+msgstr "Nəticələr"
+
+#: src/planner.blp:94 src/window.blp:154 src/window.blp:230
+msgid "Copy All"
+msgstr "Hamısını köçür"
+
+#: src/planner.blp:102 src/window.blp:162 src/window.blp:238
+msgid "Export"
+msgstr "İxrac et"
+
+#: src/planner.rs:191
+msgid "Remove"
+msgstr "Sil"
+
+#: src/results.rs:99
+msgid "Copy"
+msgstr "Köçür"
+
+#: src/results.rs:174
+msgid "Export results"
+msgstr "Nəticələri ixrac et"
+
+#: src/results.rs:209
+#, rust-format
+msgid "Saved to {file}"
+msgstr "{file} faylında saxlanıldı"
+
+#: src/results.rs:211
+msgid "Open"
+msgstr "Aç"
+
+#: src/subnet.rs:45
+msgid "Address"
+msgstr "Ünvan"
+
+#: src/subnet.rs:46
+msgid "Netmask"
+msgstr "Şəbəkə maskası"
+
+#: src/subnet.rs:47
+msgid "Wildcard"
+msgstr "Əks maska"
+
+#: src/subnet.rs:49
+msgid "Broadcast"
+msgstr "Yayım ünvanı"
+
+#: src/subnet.rs:50
+msgid "First Host"
+msgstr "İlk qovşaq"
+
+#: src/subnet.rs:51
+msgid "Last Host"
+msgstr "Son qovşaq"
+
+#: src/subnet.rs:52
+msgid "Required Hosts"
+msgstr "Tələb olunan qovşaqlar"
+
+#: src/subnet.rs:53
+msgid "Total Hosts"
+msgstr "Qovşaqların ümumi sayı"
+
+#: src/subnet.rs:54
+msgid "Category"
+msgstr "Kateqoriya"
+
+#: src/subnet.rs:55
+msgid "PTR Record"
+msgstr "PTR qeydi"
+
+#: src/subnet.rs:56
+msgid "IPv4 Mapped Address"
+msgstr "IPv4 ilə əlaqələndirilmiş ünvan"
+
+#: src/subnet.rs:57
+msgid "6to4 Prefix"
+msgstr "6to4 prefiksi"
+
+#: src/subnet.rs:95
+msgid "Private (Class A)"
+msgstr "Özəl (A sinfi)"
+
+#: src/subnet.rs:96
+msgid "Private (Class B)"
+msgstr "Özəl (B sinfi)"
+
+#: src/subnet.rs:97
+msgid "Private (Class C)"
+msgstr "Özəl (C sinfi)"
+
+#: src/subnet.rs:98
+msgid "Loopback"
+msgstr "Özünə yönləndirmə"
+
+#: src/subnet.rs:99
+msgid "Link-Local (APIPA)"
+msgstr "Yerli bağlantı (APIPA)"
+
+#: src/subnet.rs:100
+msgid "Multicast"
+msgstr "Çoxünvanlı yayım"
+
+#: src/subnet.rs:101
+msgid "Reserved"
+msgstr "Ehtiyatda saxlanılıb"
+
+#: src/subnet.rs:102
+msgid "Public"
+msgstr "Açıq"
+
+#: src/subnet.rs:156
+msgid "Invalid number of hosts"
+msgstr "Yanlış qovşaq sayı"
+
+#: src/subnet.rs:157
+msgid "Subnets do not fit in the network"
+msgstr "Altşəbəkələr şəbəkəyə sığmır"
+
+#: src/subnet.rs:169
+#, rust-format
+msgid "Subnet {number}"
+msgstr "Altşəbəkə {number}"
 
 #: src/window.blp:46
 msgid "About Netsleuth"
@@ -246,18 +327,6 @@ msgstr "Netsleuth haqqında"
 #: src/window.blp:68
 msgid "Details"
 msgstr "Təfərrüatlar"
-
-#: src/window.blp:71 src/window.blp:286
-msgid "IP Address"
-msgstr "IP ünvanı"
-
-#: src/window.blp:78 src/window.blp:293 src/window.py:246
-msgid "History"
-msgstr "Tarixçə"
-
-#: src/window.blp:86 src/window.blp:301
-msgid "Subnet Mask"
-msgstr "Altşəbəkə maskası"
 
 #: src/window.blp:92
 msgid "Show Binary"
@@ -275,33 +344,13 @@ msgstr "Onaltılıq göstərilişi göstər"
 msgid "Display hexadecimal representation of IP addresses"
 msgstr "IP ünvanlarını onaltılıq say sistemində göstər"
 
-#: src/window.blp:106 src/window.blp:260
-msgid "Subnet Planner"
-msgstr "Altşəbəkə planlayıcısı"
-
 #: src/window.blp:107
 msgid "Divide a network by host count"
 msgstr "Şəbəkəni qovşaq sayına görə böl"
 
-#: src/window.blp:125 src/window.blp:328
-msgid "Calculate"
-msgstr "Hesabla"
-
 #: src/window.blp:137
 msgid "Did you know?"
 msgstr "Bilirdinizmi?"
-
-#: src/window.blp:143 src/window.blp:180 src/window.blp:186 src/window.blp:338
-msgid "Results"
-msgstr "Nəticələr"
-
-#: src/window.blp:154 src/window.blp:230 src/window.blp:349
-msgid "Copy All"
-msgstr "Hamısını köçür"
-
-#: src/window.blp:162 src/window.blp:238 src/window.blp:357
-msgid "Export"
-msgstr "İxrac et"
 
 #: src/window.blp:197
 msgid "No Results"
@@ -311,29 +360,30 @@ msgstr "Nəticə yoxdur"
 msgid "Your calculation results will appear here"
 msgstr "Hesablama nəticələriniz burada görünəcək"
 
-#: src/window.blp:309
-msgid "Subnets"
-msgstr "Altşəbəkələr"
+#: src/window.rs:203
+msgid "Copied to clipboard"
+msgstr "Mübadilə buferinə köçürüldü"
 
-#: src/window.blp:315
-msgid "Add Subnet"
-msgstr "Altşəbəkə əlavə et"
+#: src/window.rs:216
+#, rust-format
+msgid "Calculated: {ip}/{mask}"
+msgstr "Hesablandı: {ip}/{mask}"
 
-#: src/window.py:87
+#: src/window.rs:225
 msgid ""
 "The 0.0.0.0 address is used to represent the default route or an unknown "
 "target network."
 msgstr ""
 "0.0.0.0 ünvanı standart marşrutu və ya naməlum hədəf şəbəkəni bildirir."
 
-#: src/window.py:88
+#: src/window.rs:228
 msgid ""
 "A PTR record enables reverse DNS lookup, translating an IP address back to a "
 "domain name."
 msgstr ""
 "PTR qeydi əks DNS sorğusu ilə IP ünvanını domen adına çevirməyə imkan verir."
 
-#: src/window.py:89
+#: src/window.rs:231
 msgid ""
 "The 240.0.0.0/4 block was originally reserved for future experiments, but is "
 "now considered legacy."
@@ -341,7 +391,7 @@ msgstr ""
 "240.0.0.0/4 bloku əvvəlcə gələcək təcrübələr üçün ayrılmışdı, indi isə "
 "köhnəlmiş sayılır."
 
-#: src/window.py:90
+#: src/window.rs:234
 msgid ""
 "In a /30 subnet, there are only 2 usable IP addresses, often used for point-"
 "to-point links."
@@ -349,7 +399,7 @@ msgstr ""
 "/30 altşəbəkəsində yalnız 2 istifadə oluna bilən IP ünvanı var. Onlar çox "
 "vaxt nöqtədən-nöqtəyə bağlantılar üçün istifadə olunur."
 
-#: src/window.py:91
+#: src/window.rs:237
 msgid ""
 "Wildcard mask inverts subnet masks, providing flexible IP filtering in "
 "access lists."
@@ -357,60 +407,10 @@ msgstr ""
 "Əks maska altşəbəkə maskasının bitlərini tərsinə çevirir və giriş "
 "siyahılarında IP ünvanlarını çevik süzgəcdən keçirməyə imkan verir."
 
-#: src/window.py:92
+#: src/window.rs:240
 msgid ""
 "An IP's binary representation always has 32 bits, regardless of the decimal "
 "notation used."
 msgstr ""
 "İstifadə olunan onluq yazılışdan asılı olmayaraq, IP ünvanının ikilik "
 "göstərilişi həmişə 32 bitdən ibarətdir."
-
-#: src/window.py:145
-msgid "Copy"
-msgstr "Köçür"
-
-#: src/window.py:179 src/window.py:396 src/window.py:627
-msgid "Copied to clipboard"
-msgstr "Mübadilə buferinə köçürüldü"
-
-#: src/window.py:237
-msgid "No History"
-msgstr "Tarixçə yoxdur"
-
-#: src/window.py:238
-msgid "Your calculation history will appear here"
-msgstr "Hesablama tarixçəniz burada görünəcək"
-
-#: src/window.py:255
-msgid "Clear"
-msgstr "Təmizlə"
-
-#: src/window.py:332
-#, python-brace-format
-msgid "Calculated: {ip}/{mask}"
-msgstr "Hesablandı: {ip}/{mask}"
-
-#: src/window.py:359
-msgid "History cleared"
-msgstr "Tarixçə təmizləndi"
-
-#: src/window.py:360
-msgid "Undo"
-msgstr "Geri al"
-
-#: src/window.py:442
-msgid "Export results"
-msgstr "Nəticələri ixrac et"
-
-#: src/window.py:461
-#, python-brace-format
-msgid "Saved to {file}"
-msgstr "{file} faylında saxlanıldı"
-
-#: src/window.py:462
-msgid "Open"
-msgstr "Aç"
-
-#: src/window.py:559
-msgid "Remove"
-msgstr "Sil"

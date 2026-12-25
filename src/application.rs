@@ -142,7 +142,11 @@ impl NetsleuthApplication {
             Some(env!("VERSION")),
         );
         about.set_developers(&["Vladimir Kosolapov https://github.com/vmkspv"]);
-        about.set_translator_credits(translator_credits(&glib::language_names()));
+        // Translators: Replace with your name and a link to GitHub profile, one translator per line.
+        let translators = gettext("translator-credits");
+        if translators != "translator-credits" {
+            about.set_translator_credits(&translators);
+        }
         about.set_copyright("© 2024-2026 Vladimir Kosolapov");
         about.add_other_app(
             "io.github.vmkspv.lenspect",
@@ -152,26 +156,4 @@ impl NetsleuthApplication {
         );
         about.present(self.active_window().as_ref());
     }
-}
-
-fn translator_credits(languages: &[impl AsRef<str>]) -> &'static str {
-    languages
-        .iter()
-        .find_map(|language| match language.as_ref() {
-            "az" => Some("Jamal Kamaladdinoglu https://github.com/jamalkamaladdin"),
-            "bg" => Some("twlvnn kraftwerk https://github.com/twlvnn"),
-            "es" => Some("Pedro Flores https://github.com/PedroFlores199"),
-            "it" => Some("Albano Battistella https://github.com/albanobattistella"),
-            "ja" => Some("Ryo Nakano https://github.com/ryonakano"),
-            "ka" => Some("Temuri Doghonadze https://github.com/NorwayFun"),
-            "pl" => Some("dawkagaming https://github.com/dawkagaming"),
-            "pt_BR" => Some(
-                "Cristiano Fraga G. Nunes https://github.com/cfgnunes\n\
-                 Kelvin Ribeiro Novais https://github.com/KelvinNovais",
-            ),
-            "ru" | "uk" => Some("Vladimir Kosolapov https://github.com/vmkspv"),
-            "tr" => Some("Sabri Ünal https://github.com/yakushabb"),
-            _ => None,
-        })
-        .unwrap_or_default()
 }
