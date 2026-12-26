@@ -18,7 +18,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cmp::Reverse;
-use std::net::Ipv4Addr;
+use std::net::{Ipv4Addr, Ipv6Addr};
 
 use gettextrs::gettext;
 
@@ -220,6 +220,8 @@ pub fn calculate(ip: Ipv4Addr, prefix: u8) -> Vec<Row> {
     let reserved = u32::from(prefix < 31);
     let size = 1u64 << (32 - prefix);
     let [a, b, c, d] = ip.octets();
+    let (high, low) = (u16::from_be_bytes([a, b]), u16::from_be_bytes([c, d]));
+    let six_to_four = Ipv6Addr::new(0x2002, high, low, 0, 0, 0, 0, 0);
     let address = |bits| Value::Address(Ipv4Addr::from_bits(bits));
 
     let mut rows = vec![
@@ -248,12 +250,9 @@ pub fn calculate(ip: Ipv4Addr, prefix: u8) -> Vec<Row> {
         ),
         (
             Field::MappedAddress,
-            Value::Text(format!("::ffff:{a:02x}{b:02x}.{c:02x}{d:02x}")),
+            Value::Text(format!("::ffff:{high:x}:{low:x}")),
         ),
-        (
-            Field::SixToFour,
-            Value::Text(format!("2002:{a:02x}{b:02x}.{c:02x}{d:02x}::/48")),
-        ),
+        (Field::SixToFour, Value::Text(format!("{six_to_four}/48"))),
     ]);
     rows
 }
