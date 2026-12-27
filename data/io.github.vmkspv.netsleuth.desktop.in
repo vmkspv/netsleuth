@@ -3,6 +3,7 @@
 Name=Netsleuth
 GenericName=IP Subnet Calculator
 Exec=netsleuth
+DBusActivatable=true
 Icon=io.github.vmkspv.netsleuth
 Terminal=false
 Type=Application
