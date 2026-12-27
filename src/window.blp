@@ -13,6 +13,7 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
 
     setters {
       split_view.collapsed: true;
+      results_group.title: _("Results");
     }
   }
 
@@ -56,7 +57,7 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
                 child: Adw.Clamp {
                   maximum-size: 420;
 
-                  child: Box {
+                  child: Box sidebar_box {
                     orientation: vertical;
                     spacing: 16;
                     margin-top: 24;
@@ -138,38 +139,6 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
                         can-focus: false;
                       }
                     }
-
-                    Adw.PreferencesGroup results_group_main {
-                      title: _("Results");
-                      visible: false;
-
-                      [header-suffix]
-                      Box {
-                        halign: end;
-                        spacing: 1;
-                        styles ["linked"]
-
-                        Button copy_all_button_main {
-                          icon-name: "edit-copy-symbolic";
-                          tooltip-text: _("Copy All");
-                          valign: center;
-                          clicked => $on_copy_all_clicked() swapped;
-                          styles ["flat"]
-                        }
-
-                        Button export_button_main {
-                          icon-name: "document-save-symbolic";
-                          tooltip-text: _("Export");
-                          valign: center;
-                          clicked => $on_export_clicked() swapped;
-                          styles ["flat"]
-                        }
-                      }
-
-                      ListBox results_box_main {
-                        styles ["boxed-list"]
-                      }
-                    }
                   };
                 };
               };
@@ -209,7 +178,7 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
                     child: Adw.Clamp {
                       maximum-size: 420;
 
-                      child: Box {
+                      child: Box results_pane_box {
                         orientation: vertical;
                         spacing: 16;
                         margin-top: 24;
@@ -218,11 +187,10 @@ template $NetsleuthWindow: Adw.ApplicationWindow {
                         margin-end: 16;
 
                         Adw.PreferencesGroup results_group {
-                          visible: false;
-
                           [header-suffix]
                           Box {
                             halign: end;
+                            spacing: 1;
                             styles ["linked"]
 
                             Button copy_all_button {

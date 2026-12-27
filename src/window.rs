@@ -59,9 +59,9 @@ mod imp {
         #[template_child]
         pub fact_row: TemplateChild<adw::ActionRow>,
         #[template_child]
-        pub results_group_main: TemplateChild<adw::PreferencesGroup>,
+        pub sidebar_box: TemplateChild<gtk::Box>,
         #[template_child]
-        pub results_box_main: TemplateChild<gtk::ListBox>,
+        pub results_pane_box: TemplateChild<gtk::Box>,
         #[template_child]
         pub results_stack: TemplateChild<gtk::Stack>,
         #[template_child]
@@ -161,7 +161,7 @@ mod imp {
         #[template_callback]
         fn on_split_view_state_changed(&self) {
             if !self.rows.borrow().is_empty() {
-                self.obj().update_results_visibility();
+                self.obj().update_results_layout();
             }
         }
     }
@@ -259,9 +259,9 @@ impl NetsleuthWindow {
             subnets: None,
         });
         imp.rows.replace(subnet::calculate(ip, mask));
-        self.display_results();
         imp.fact_of_the_day_box.set_visible(false);
-        self.update_results_visibility();
+        self.update_results_layout();
+        self.display_results();
     }
 
     fn shown_representations(&self) -> (bool, bool) {
@@ -284,28 +284,33 @@ impl NetsleuthWindow {
         imp.results_stack.set_visible_child_name("results");
 
         imp.results_box.remove_all();
-        imp.results_box_main.remove_all();
         for (field, value) in imp.rows.borrow().iter() {
-            for list in [&imp.results_box, &imp.results_box_main] {
-                list.append(&results::result_row(self, *field, value, binary, hex));
-            }
+            imp.results_box
+                .append(&results::result_row(self, *field, value, binary, hex));
         }
 
-        for group in [&imp.results_group, &imp.results_group_main] {
-            group.set_opacity(0.0);
-            let target = adw::PropertyAnimationTarget::new(&**group, "opacity");
-            let animation = adw::TimedAnimation::new(&**group, 0.0, 1.0, 350, target);
-            animation.set_easing(adw::Easing::EaseOutCubic);
-            animation.play();
-        }
+        let group = &imp.results_group;
+        group.set_opacity(0.0);
+        let target = adw::PropertyAnimationTarget::new(&**group, "opacity");
+        let animation = adw::TimedAnimation::new(&**group, 0.0, 1.0, 350, target);
+        animation.set_easing(adw::Easing::EaseOutCubic);
+        animation.play();
     }
 
-    fn update_results_visibility(&self) {
+    fn update_results_layout(&self) {
         let imp = self.imp();
-        let collapsed = imp.split_view.is_collapsed();
-        imp.results_group_main.set_visible(collapsed);
-        imp.results_group.set_visible(!collapsed);
-        imp.split_view.set_show_content(!collapsed);
+        let parent = if imp.split_view.is_collapsed() {
+            &*imp.sidebar_box
+        } else {
+            &*imp.results_pane_box
+        };
+        let group = imp.results_group.get();
+        if let Some(old) = group.parent().and_downcast::<gtk::Box>()
+            && old != *parent
+        {
+            old.remove(&group);
+            parent.append(&group);
+        }
     }
 }
 
@@ -363,8 +368,9 @@ pub fn clean_up_ip_later(entry: &adw::EntryRow, dropdown: &adw::ComboRow, button
                 let text = entry.text();
                 let clean = subnet::validate_ip_input(&text);
                 if clean != text {
+                    let after = text.chars().count() as i32 - entry.position();
                     entry.set_text(&clean);
-                    entry.set_position(-1);
+                    entry.set_position((clean.chars().count() as i32 - after).max(0));
                 }
                 if let Some((_, prefix)) = clean.split_once('/')
                     && let Ok(prefix) = prefix.parse()
