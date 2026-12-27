@@ -44,8 +44,8 @@ const INTERFACE: &str = r#"<node><interface name="org.gnome.Shell.SearchProvider
 enum Call {
     Search(Vec<String>),
     Describe(Vec<String>),
-    Activate(String, u32),
-    Launch(Vec<String>, u32),
+    Activate(String),
+    Launch(Vec<String>),
 }
 
 impl DBusMethodCall for Call {
@@ -63,8 +63,8 @@ impl DBusMethodCall for Call {
             "GetResultMetas" => params.get().map(|(ids,)| Self::Describe(ids)),
             "ActivateResult" => params
                 .get()
-                .map(|(id, _, time): (_, Vec<String>, _)| Self::Activate(id, time)),
-            "LaunchSearch" => params.get().map(|(terms, time)| Self::Launch(terms, time)),
+                .map(|(id, _, _): (_, Vec<String>, u32)| Self::Activate(id)),
+            "LaunchSearch" => params.get().map(|(terms, _): (_, u32)| Self::Launch(terms)),
             _ => None,
         }
         .ok_or_else(|| glib::Error::new(gio::DBusError::UnknownMethod, method))
@@ -105,14 +105,14 @@ fn answer(app: &NetsleuthApplication, call: Call) -> Option<glib::Variant> {
             let metas: Vec<_> = ids.iter().filter_map(|id| meta(id)).collect();
             Some((metas,).to_variant())
         }
-        Call::Activate(id, time) => {
+        Call::Activate(id) => {
             if let Some(chosen) = subnet::parse_cidr(&id) {
-                open_window(app, Some(chosen), time);
+                open_window(app, Some(chosen));
             }
             None
         }
-        Call::Launch(terms, time) => {
-            open_window(app, typed_cidr(&terms), time);
+        Call::Launch(terms) => {
+            open_window(app, typed_cidr(&terms));
             None
         }
     }
@@ -126,6 +126,9 @@ fn typed_cidr(terms: &[String]) -> Option<(Ipv4Addr, u8)> {
 }
 
 fn search<'a>(terms: &[String], history: impl Iterator<Item = &'a HistoryItem>) -> Vec<String> {
+    if terms.iter().all(|term| term.trim().is_empty()) {
+        return Vec::new();
+    }
     let typed = typed_cidr(terms).map(|(ip, mask)| format!("{ip}/{mask}"));
     let terms: Vec<_> = terms.iter().map(|term| term.to_lowercase()).collect();
     let found = history.filter_map(|item| {
@@ -155,9 +158,9 @@ fn meta(id: &str) -> Option<HashMap<&'static str, glib::Variant>> {
     ]))
 }
 
-fn open_window(app: &NetsleuthApplication, chosen: Option<(Ipv4Addr, u8)>, time: u32) {
+fn open_window(app: &NetsleuthApplication, chosen: Option<(Ipv4Addr, u8)>) {
     let window = NetsleuthWindow::new(app);
-    window.present_with_time(time);
+    window.present();
     if let Some((ip, mask)) = chosen {
         window.show_history_item(&HistoryItem {
             ip: ip.to_string(),
