@@ -75,7 +75,10 @@ fn row_texts(value: &Value, binary: bool, hex: bool) -> (String, String) {
             let text = hosts_with_formula(count, prefix);
             (text.clone(), text)
         }
-        _ => (plain(value), plain(value)),
+        _ => {
+            let text = plain(value);
+            (glib::markup_escape_text(&text).into(), text)
+        }
     }
 }
 
@@ -88,7 +91,7 @@ pub fn result_row(
 ) -> adw::ActionRow {
     let (subtitle, copied) = row_texts(value, binary, hex);
     let row = adw::ActionRow::builder()
-        .title(field.label())
+        .title(glib::markup_escape_text(&field.label()))
         .subtitle(subtitle)
         .subtitle_selectable(true)
         .css_classes(["property"])

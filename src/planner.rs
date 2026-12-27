@@ -286,7 +286,7 @@ impl NetsleuthPlanner {
                 .build();
             for (field, value) in &subnet.rows {
                 if *field == Field::Network {
-                    expander.set_subtitle(&results::plain(value));
+                    expander.set_subtitle(&glib::markup_escape_text(&results::plain(value)));
                 }
                 expander.add_row(&results::result_row(&window, *field, value, false, false));
             }

@@ -241,7 +241,9 @@ impl NetsleuthWindow {
             ),
         ];
         let index = glib::random_int_range(0, facts.len() as i32);
-        self.imp().fact_row.set_subtitle(&facts[index as usize]);
+        self.imp()
+            .fact_row
+            .set_subtitle(&glib::markup_escape_text(&facts[index as usize]));
     }
 
     fn calculate(&self) {
