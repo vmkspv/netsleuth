@@ -38,7 +38,11 @@ use application::NetsleuthApplication;
 fn main() -> ExitCode {
     // SAFETY: setlocale is not thread-safe, and no other thread exists yet.
     unsafe { setlocale(LocaleCategory::LcAll, "") };
-    bindtextdomain("netsleuth", env!("LOCALEDIR")).expect("invalid locale directory");
+    let localedir = std::env::var_os("APPDIR").map_or_else(
+        || std::path::PathBuf::from(env!("LOCALEDIR")),
+        |appdir| std::path::PathBuf::from(appdir).join("usr/share/locale"),
+    );
+    bindtextdomain("netsleuth", localedir).expect("invalid locale directory");
     bind_textdomain_codeset("netsleuth", "UTF-8").expect("invalid codeset");
     textdomain("netsleuth").expect("invalid text domain");
 

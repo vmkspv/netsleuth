@@ -1,0 +1,95 @@
+name: AppImage
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', '*.doap', 'data/screenshots/**', '.github/ISSUE_TEMPLATE/**']
+  pull_request:
+    paths-ignore: ['**.md', '*.doap', 'data/screenshots/**', '.github/ISSUE_TEMPLATE/**']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  appimage:
+    name: "Build AppImage"
+    container:
+      image: ubuntu:26.10
+    strategy:
+      matrix:
+        variant:
+          - arch: x86_64
+            runner: ubuntu-26.04
+          - arch: aarch64
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.variant.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt update
+          apt install -y --no-install-recommends \
+            git ca-certificates curl file zstd \
+            meson gettext blueprint-compiler cargo libadwaita-1-dev \
+            desktop-file-utils librsvg2-bin
+      - uses: actions/checkout@v7
+      - name: Configure build
+        run: meson setup builddir --prefix=/usr
+      - name: Cache Cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            builddir/cargo-home/registry
+            builddir/cargo-target
+          key: appimage-cargo-${{ matrix.variant.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            appimage-cargo-${{ matrix.variant.arch }}-
+      - name: Build application
+        run: |
+          meson compile -C builddir
+          DESTDIR=$PWD/AppDir meson install -C builddir
+      - name: Prepare AppDir
+        run: |
+          ARCH_TRIPLET="${{ matrix.variant.arch }}-linux-gnu"
+          mkdir -p AppDir/usr/lib/${ARCH_TRIPLET} AppDir/usr/share/icons/Adwaita
+          cp -a /usr/lib/${ARCH_TRIPLET}/gio AppDir/usr/lib/${ARCH_TRIPLET}/
+          cp /usr/share/icons/Adwaita/index.theme AppDir/usr/share/icons/Adwaita/
+          cp -a /usr/share/icons/Adwaita/scalable /usr/share/icons/Adwaita/symbolic AppDir/usr/share/icons/Adwaita/
+          cp /usr/share/icons/hicolor/index.theme AppDir/usr/share/icons/hicolor/
+          sed -i '/^DBusActivatable=/d' AppDir/usr/share/applications/io.github.vmkspv.netsleuth.desktop
+          rsvg-convert -w 256 -h 256 \
+            AppDir/usr/share/icons/hicolor/scalable/apps/io.github.vmkspv.netsleuth.svg \
+            -o AppDir/io.github.vmkspv.netsleuth.png
+          cat > AppDir/AppRun << 'EOF'
+          #!/bin/sh
+          APPDIR="$(dirname "$(readlink -f "$0")")"
+          export APPDIR
+          ARCH_TRIPLET=$(basename "$(ls -d "${APPDIR}"/usr/lib/*-linux-gnu 2>/dev/null | head -n1)")
+          export XDG_DATA_DIRS="${APPDIR}/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+          export GIO_MODULE_DIR="${APPDIR}/usr/lib/${ARCH_TRIPLET}/gio/modules"
+          exec "${APPDIR}/usr/bin/netsleuth" "$@"
+          EOF
+          chmod +x AppDir/AppRun
+          chmod -R a+rX AppDir
+      - name: Create AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+        run: |
+          curl -fsSL -o linuxdeploy https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-${{ matrix.variant.arch }}.AppImage
+          chmod +x linuxdeploy
+          ARCH_TRIPLET="${{ matrix.variant.arch }}-linux-gnu"
+          OUTPUT=netsleuth.AppImage ./linuxdeploy \
+            --appdir AppDir \
+            --executable AppDir/usr/bin/netsleuth \
+            --library /usr/lib/${ARCH_TRIPLET}/libgtk-4.so.1 \
+            --library /usr/lib/${ARCH_TRIPLET}/libadwaita-1.so.0 \
+            --desktop-file AppDir/usr/share/applications/io.github.vmkspv.netsleuth.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/scalable/apps/io.github.vmkspv.netsleuth.svg \
+            --output appimage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: netsleuth-${{ matrix.variant.arch }}.AppImage
+          path: netsleuth.AppImage
+          if-no-files-found: error

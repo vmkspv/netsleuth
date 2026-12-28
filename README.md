@@ -6,7 +6,10 @@
 
 <p align="center">
   <a href="https://github.com/vmkspv/netsleuth/actions/workflows/flatpak.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/vmkspv/netsleuth/flatpak.yml?logo=flatpak&logoColor=fff&labelColor=1a4138&color=229770"/>
+    <img src="https://img.shields.io/github/actions/workflow/status/vmkspv/netsleuth/flatpak.yml?logo=flatpak&logoColor=fff&label=flatpak&labelColor=1a4138&color=229770"/>
+  </a>
+  <a href="https://github.com/vmkspv/netsleuth/actions/workflows/appimage.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/vmkspv/netsleuth/appimage.yml?logo=appimage&logoColor=fff&label=appimage&labelColor=1a4138&color=229770"/>
   </a>
   <a href="https://github.com/vmkspv/netsleuth/releases/latest">
     <img src="https://img.shields.io/github/v/release/vmkspv/netsleuth?logo=github&logoColor=fff&labelColor=1a4138&color=229770"/>
@@ -30,7 +33,15 @@ The recommended installation method is via <a href="https://flatpak.org">Flatpak
   </a>
 </p>
 
-To use the command-line interface, add a shell alias by running the following command:
+<a href="https://appimage.org">AppImage</a> is available for advanced users running modern distributions.
+
+<p>
+  <a href="https://github.com/vmkspv/netsleuth/releases/latest">
+    <img src="https://docs.appimage.org/_images/download-appimage-banner.svg" width="180"/>
+  </a>
+</p>
+
+To use the command-line interface with Flatpak, add a shell alias by running the command:
 
 ```bash
 echo "alias netsleuth='flatpak run io.github.vmkspv.netsleuth'" >> ~/.bashrc
