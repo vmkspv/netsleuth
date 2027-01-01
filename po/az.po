@@ -1,5 +1,5 @@
 # Azerbaijani translations for Netsleuth package.
-# Copyright (C) 2024-2026 Vladimir Kosolapov
+# Copyright (C) 2024-2027 Vladimir Kosolapov
 # This file is distributed under the same license as the Netsleuth package.
 # Jamal Kamaladdinoglu <jamalkamaladdin@gmail.com>, 2026.
 #
@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netsleuth\n"
 "Report-Msgid-Bugs-To: https://github.com/vmkspv/netsleuth/issues\n"
-"POT-Creation-Date: 2026-12-25 12:30+0300\n"
+"POT-Creation-Date: 2027-01-01 15:00+0300\n"
 "PO-Revision-Date: 2026-12-11 10:35+0000\n"
 "Last-Translator: Jamal Kamaladdinoglu <jamalkamaladdin@gmail.com>\n"
 "Language-Team: Azerbaijani\n"
@@ -81,7 +81,7 @@ msgstr "Yanlış IP ünvanı və ya maska"
 #, rust-format
 msgid ""
 "netsleuth {version}\n"
-"Copyright (C) 2024-2026 Vladimir Kosolapov\n"
+"Copyright (C) 2024-2027 Vladimir Kosolapov\n"
 "License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/"
 "gpl.html>.\n"
 "This is free software: you are free to change and redistribute it.\n"
@@ -90,7 +90,7 @@ msgid ""
 "Please report bugs to: <https://github.com/vmkspv/netsleuth/issues>."
 msgstr ""
 "netsleuth {version}\n"
-"Copyright (C) 2024-2026 Vladimir Kosolapov\n"
+"Copyright (C) 2024-2027 Vladimir Kosolapov\n"
 "Lisenziya GPLv3+: GNU GPL 3-cü versiya və ya daha yenisi <https://gnu.org/"
 "licenses/gpl.html>.\n"
 "Bu, azad proqram təminatıdır: onu dəyişə və yenidən paylaya bilərsiniz.\n"

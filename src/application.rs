@@ -147,7 +147,7 @@ impl NetsleuthApplication {
         if translators != "translator-credits" {
             about.set_translator_credits(&translators);
         }
-        about.set_copyright("© 2024-2026 Vladimir Kosolapov");
+        about.set_copyright("© 2024-2027 Vladimir Kosolapov");
         about.add_other_app(
             "io.github.vmkspv.lenspect",
             "Lenspect",
