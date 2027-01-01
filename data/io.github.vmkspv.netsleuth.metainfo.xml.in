@@ -52,6 +52,23 @@
   <launchable type="desktop-id">io.github.vmkspv.netsleuth.desktop</launchable>
   <translation type="gettext">netsleuth</translation>
   <releases>
+    <release version="1.2.0" date="2027-01-01">
+      <url type="details">https://github.com/vmkspv/netsleuth/releases/tag/v1.2.0</url>
+      <description translate="no">
+        <ul>
+          <li>Added subnet planner</li>
+          <li>Added subnet history</li>
+          <li>Added clear history undo</li>
+          <li>Restored search provider</li>
+        </ul>
+        <p>Updated/added translations:</p>
+        <ul>
+          <li>Azerbaijani (Jamal Kamaladdinoglu)</li>
+          <li>Georgian (Temuri Doghonadze)</li>
+          <li>Spanish (Pedro Flores)</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.5" date="2026-09-23">
       <url type="details">https://github.com/vmkspv/netsleuth/releases/tag/v1.1.5</url>
       <description translate="no">
