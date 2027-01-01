@@ -17,6 +17,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::iter;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -156,7 +157,18 @@ fn history_row(
         .subtitle(glib::markup_escape_text(&subtitle))
         .subtitle_lines(1)
         .activatable(true)
+        .has_tooltip(true)
         .build();
+    row.connect_query_tooltip(|row, _, _, _, tooltip| {
+        if let Some(label) = subtitle_label(row.upcast_ref())
+            && label.layout().is_ellipsized()
+        {
+            tooltip.set_text(Some(&label.text()));
+            true
+        } else {
+            false
+        }
+    });
     row.connect_activated(glib::clone!(
         #[weak]
         window,
@@ -172,4 +184,14 @@ fn history_row(
     arrow.add_css_class("dimmed");
     row.add_suffix(&arrow);
     row
+}
+
+fn subtitle_label(widget: &gtk::Widget) -> Option<gtk::Label> {
+    if let Some(label) = widget.downcast_ref::<gtk::Label>()
+        && label.has_css_class("subtitle")
+    {
+        return Some(label.clone());
+    }
+    iter::successors(widget.first_child(), gtk::Widget::next_sibling)
+        .find_map(|child| subtitle_label(&child))
 }
